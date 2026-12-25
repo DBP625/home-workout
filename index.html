@@ -6,24 +6,28 @@
 <title>Home workout</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#fafafa,#141415);--card:light-dark(#ffffff,#19191b);--raised:light-dark(#f2f2f3,#232325);--deep:light-dark(#f4f4f5,#0f0f10);
+--bg:light-dark(#fafafa,#0b0b0c);--card:light-dark(#ffffff,#151517);--raised:light-dark(#f2f2f3,#212124);--deep:light-dark(#f4f4f5,#070708);
 --ink:light-dark(#171717,#ededed);--ink2:light-dark(#525252,#a1a1a6);--mut:light-dark(#737373,#85858b);
 --line:light-dark(rgb(23 23 23/.08),rgb(237 237 237/.08));--line2:light-dark(rgb(23 23 23/.14),rgb(237 237 237/.14));
 --acc:light-dark(#c2410c,#fb7a3c);--on-acc:light-dark(#ffffff,#141415);--acc-ink:light-dark(#c2410c,#fb8a52);
---warn:light-dark(#b45309,#e0a03a);--danger:light-dark(#dc2626,#e5484d);
+--warn:light-dark(#b45309,#e0a03a);--ok:light-dark(#15803d,#4cc38a);--on-ok:light-dark(#ffffff,#0b0b0c);--danger:light-dark(#dc2626,#e5484d);
 --hi:light-dark(none,inset 0 1px 0 rgb(255 255 255/.06));
 --ease:cubic-bezier(.22,1,.36,1);
---mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--display:"Barlow Condensed",Barlow,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 h1,h2,h3{font-weight:500;margin:0;line-height:1.2}
 p{margin:0}
 button,input,select{font:inherit;color:inherit}
+button,a,input,select{touch-action:manipulation}
 button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:8px;top:-60px;z-index:90;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:10px;font-weight:500}
+.skip:focus{top:calc(8px + env(safe-area-inset-top))}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 img,video{display:block;max-width:100%}
 .mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0}
@@ -33,8 +37,8 @@ img,video{display:block;max-width:100%}
 @media(min-width:760px){.wrap{padding:0 24px}}
 
 /* page head */
-.phead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px 0 12px}
-.phead h1{font-size:28px;line-height:1.15}
+.phead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(24px + env(safe-area-inset-top)) 0 12px}
+.phead h1{font:600 34px/1.05 var(--display);letter-spacing:.005em}
 .sub{color:var(--ink2);font-size:15px}
 
 /* buttons */
@@ -47,12 +51,12 @@ img,video{display:block;max-width:100%}
 .btn.ghost:hover{background:var(--raised)}
 .btn.danger{color:var(--danger)}
 .btn.wide{flex:1}
-.btn.sm{height:36px;padding:0 12px;font-size:14px}
+.btn.sm{height:40px;padding:0 14px;font-size:14px}
 .btn:disabled{opacity:.4;pointer-events:none}
-.ibtn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;border:0;background:none;color:var(--ink2);flex:none;transition:background-color .15s var(--ease)}
-.ibtn:hover{background:var(--raised)}
+.ibtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:8px;border:0;background:none;color:var(--ink2);flex:none;transition:background-color .15s var(--ease)}
+.ibtn:hover,.ibtn:active{background:var(--raised)}
 .ibtn:disabled{opacity:.35;pointer-events:none}
-.linkbtn{background:none;border:0;color:var(--acc-ink);font-weight:500;font-size:14px;padding:0;height:32px}
+.linkbtn{background:none;border:0;color:var(--acc-ink);font-weight:500;font-size:14px;padding:0 4px;height:44px}
 
 /* library tools */
 .tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 12px;border-bottom:1px solid var(--line)}
@@ -67,12 +71,13 @@ img,video{display:block;max-width:100%}
 .ftog .n{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 4px;border-radius:10px;background:var(--ink);color:var(--bg);font:500 12px/20px var(--mono);text-align:center}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-top:12px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--line2);background:var(--card);font-weight:500;font-size:14px;color:var(--ink2);transition:background-color .15s var(--ease),color .15s var(--ease)}
+.chip{flex:none;height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line2);background:var(--card);font-weight:500;font-size:14px;color:var(--ink2);transition:background-color .15s var(--ease),color .15s var(--ease)}
+.chip:active{background:var(--raised)}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .fpanel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-top:12px}
 @media(min-width:760px){.fpanel{grid-template-columns:repeat(4,minmax(0,1fr))}}
 select{appearance:none;-webkit-appearance:none;height:40px;width:100%;border-radius:8px;border:1px solid var(--line2);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2385858b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 8px center/16px;padding:0 32px 0 12px;font-size:15px}
-.count{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0 4px;color:var(--mut);font-size:13px}
+.count{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0 0;color:var(--mut);font-size:13px}
 
 /* exercise grid */
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:8px 0 24px}
@@ -92,6 +97,7 @@ select{appearance:none;-webkit-appearance:none;height:40px;width:100%;border-rad
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tabs .brand,.tabs .navnote{display:none}
 .tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:64px;border:0;background:none;font-weight:500;font-size:12px;color:var(--mut);transition:color .15s var(--ease)}
+.tabs button:active{background:var(--raised)}
 .tabs button[aria-current=page]{color:var(--ink)}
 .tabs button[aria-current=page] .i{color:var(--acc-ink)}
 @media(min-width:1024px){
@@ -127,15 +133,31 @@ select{appearance:none;-webkit-appearance:none;height:40px;width:100%;border-rad
 
 /* history */
 .week{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:24px}
-.wtop{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.wfig{display:flex;align-items:baseline;gap:8px}
-.wfig b{font:500 32px/1 var(--mono);font-variant-numeric:tabular-nums}
-.wfig span{color:var(--ink2);font-size:15px}
-.wall{color:var(--mut);font-size:13px}
+.wgoal{display:flex;align-items:center;gap:16px}
+.ring{width:80px;height:80px;flex:none;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8}
+.ring .bgc{stroke:var(--raised)}
+.ring .fg{stroke:var(--acc);stroke-linecap:round;transition:stroke-dashoffset .5s var(--ease)}
+.ring.met .fg{stroke:var(--ok)}
+.wnum{font:500 28px/1 var(--mono);font-variant-numeric:tabular-nums}
+.wnum small{font-size:16px;color:var(--mut)}
+.wlbl{color:var(--ink2);font-size:15px;margin-top:4px}
+.gstep{display:flex;align-items:center;gap:4px;margin-top:8px;color:var(--mut);font-size:13px}
+.gstep button{width:44px;height:44px;border-radius:8px;border:1px solid var(--line2);background:var(--card);color:var(--ink2);display:inline-flex;align-items:center;justify-content:center}
+.gstep button:active{background:var(--raised)}
+.wstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.wstats b{display:block;font:500 20px/1.2 var(--mono);font-variant-numeric:tabular-nums}
+.wstats span{color:var(--mut);font-size:13px}
+.donemark{width:64px;height:64px;border-radius:32px;background:var(--ok);color:var(--on-ok);display:flex;align-items:center;justify-content:center;margin:8px 0 16px}
+.donemark .i{width:32px;height:32px;stroke-width:2}
+.dstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 8px}
+.dstats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.dstats b{display:block;font:500 28px/1.1 var(--mono);font-variant-numeric:tabular-nums}
+.dstats span{color:var(--mut);font-size:13px}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:20px}
 .day{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;color:var(--mut)}
 .day i{display:block;width:100%;height:40px;border-radius:6px;background:var(--raised)}
-.day.on i{background:var(--acc)}
+.day.on i{background:var(--ok)}
 .day.today{color:var(--ink)}
 .day.today i{box-shadow:inset 0 0 0 1px var(--line2)}
 .day.on.today i{box-shadow:none}
@@ -151,15 +173,15 @@ select{appearance:none;-webkit-appearance:none;height:40px;width:100%;border-rad
 /* overlays */
 .ov{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;animation:ovin .3s var(--ease)}
 @keyframes ovin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.ovbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:4px;min-height:56px;padding:8px;background:var(--bg);border-bottom:1px solid var(--line)}
+.ovbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:4px;min-height:56px;padding:8px 8px 6px;padding-top:max(8px,env(safe-area-inset-top));background:var(--bg);border-bottom:1px solid var(--line)}
 .ovbar h2{flex:1;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
-.back{display:inline-flex;align-items:center;gap:4px;height:40px;padding:0 12px 0 8px;border-radius:8px;border:0;background:none;font-weight:500;font-size:15px;color:var(--ink);flex:none}
-.back:hover{background:var(--raised)}
+.back{display:inline-flex;align-items:center;gap:4px;height:44px;padding:0 12px 0 8px;border-radius:8px;border:0;background:none;font-weight:500;font-size:15px;color:var(--ink);flex:none}
+.back:hover,.back:active{background:var(--raised)}
 .vid{width:100%;aspect-ratio:16/9;object-fit:cover;background:#0f0f10}
 .det{max-width:760px;margin:0 auto}
 @media(min-width:760px){.det .vid,.pl .vid{width:calc(100% - 32px);margin:16px auto 0;border-radius:14px}}
 .det .in{padding:20px 16px 112px}
-.det h2.t{font-size:28px;line-height:1.15}
+.det h2.t{font:600 32px/1.05 var(--display)}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
 .tag{display:inline-flex;align-items:center;gap:8px;height:28px;font-size:13px;padding:0 10px;border-radius:6px;background:var(--raised);color:var(--ink2)}
 .tag.warn::before{content:"";width:6px;height:6px;border-radius:3px;background:var(--warn)}
@@ -171,7 +193,7 @@ select{appearance:none;-webkit-appearance:none;height:40px;width:100%;border-rad
 .det summary{min-height:40px;display:flex;align-items:center;font-weight:500;color:var(--ink);cursor:pointer}
 .dock{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);z-index:3}
 .dock .btn{display:flex;width:100%;max-width:728px;margin:0 auto;height:48px}
-.pickbar{position:sticky;top:0;z-index:6;background:var(--raised);border-bottom:1px solid var(--line);padding:8px 0}
+.pickbar{position:sticky;top:0;z-index:6;background:var(--raised);border-bottom:1px solid var(--line);padding:8px 0;padding-top:max(8px,env(safe-area-inset-top))}
 .pickbar .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:15px}
 .modal{position:fixed;inset:0;z-index:60;background:rgb(0 0 0/.45);display:flex;align-items:flex-end;justify-content:center}
 @media(min-width:760px){.modal{align-items:center}.mbox{border-radius:16px!important}}
@@ -193,12 +215,12 @@ select{appearance:none;-webkit-appearance:none;height:40px;width:100%;border-rad
 .step small{display:flex;align-items:center;height:28px;color:var(--mut);font-size:12px}
 .step .mode{display:inline-flex;align-items:center;gap:4px;height:28px;border:0;background:none;color:var(--acc-ink);font-weight:500;font-size:12px;padding:0}
 .step .mode .i{width:14px;height:14px}
-.step .ctl{display:flex;align-items:center;height:40px;border-radius:8px;background:var(--raised)}
-.step .ctl button{width:36px;height:40px;border:0;background:none;color:var(--ink2);display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:8px}
-.step .ctl button:hover{color:var(--ink)}
+.step .ctl{display:flex;align-items:center;height:44px;border-radius:8px;background:var(--raised)}
+.step .ctl button{width:40px;height:44px;border:0;background:none;color:var(--ink2);display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:8px}
+.step .ctl button:hover,.step .ctl button:active{color:var(--ink);background:var(--line)}
 .step output{flex:1;text-align:center;font:500 15px/1 var(--mono);font-variant-numeric:tabular-nums}
 .iact{display:flex;gap:4px;margin-top:8px;align-items:center}
-.iact input{flex:1;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px;margin-right:4px}
+.iact input{flex:1;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px;margin-right:4px}
 .iact input::placeholder{color:var(--mut)}
 .edact{margin-top:8px}
 
@@ -206,11 +228,11 @@ select{appearance:none;-webkit-appearance:none;height:40px;width:100%;border-rad
 .pl{display:flex;flex-direction:column;min-height:100%;max-width:760px;margin:0 auto}
 .segs{display:flex;gap:2px;height:4px;padding:0 16px;margin-top:12px}
 .segs i{flex:1;border-radius:2px;background:var(--raised)}
-.segs i.d{background:var(--ink2)}
+.segs i.d{background:var(--ok)}
 .segs i.c{background:var(--acc)}
 .pin{padding:20px 16px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;flex:1}
 .pin .lbl{color:var(--ink2);font-size:14px}
-.pin h2{font-size:24px;margin-top:4px}
+.pin h2{font:600 30px/1.1 var(--display);margin-top:4px}
 .bigrow{display:flex;align-items:baseline;gap:12px;margin:16px 0 8px}
 .big{font:500 clamp(72px,22vw,128px)/1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
 .big.rest{color:var(--ink2)}
@@ -235,9 +257,11 @@ select{appearance:none;-webkit-appearance:none;height:40px;width:100%;border-rad
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="sr" id="live" aria-live="polite"></p>
 <div class="pickbar" id="pickbar" hidden><div class="wrap"><span id="picktxt">Pick exercises to add</span><button class="btn pri sm" id="pickdone" type="button">Done</button></div></div>
 
-<main>
+<main id="main" tabindex="-1">
 <section class="view" id="v-lib">
   <div class="wrap"><header class="phead"><h1>Exercises</h1></header></div>
   <div class="tools"><div class="wrap">
@@ -283,8 +307,13 @@ select{appearance:none;-webkit-appearance:none;height:40px;width:100%;border-rad
 <section class="view" id="v-log" hidden><div class="wrap">
   <header class="phead"><h1>History</h1></header>
   <div class="week">
-    <div class="wtop"><div class="wfig"><b id="s-week">0</b><span id="s-weeklbl">workouts in the last 7 days</span></div><span class="wall mono" id="s-all">0 in total</span></div>
+    <div class="wgoal">
+      <svg class="ring" id="ring" viewBox="0 0 80 80" aria-hidden="true"><circle class="bgc" cx="40" cy="40" r="34"/><circle class="fg" id="ring-fg" cx="40" cy="40" r="34" stroke-dasharray="213.6" stroke-dashoffset="213.6"/></svg>
+      <div><div class="wnum" id="s-week">0<small>/3</small></div><p class="wlbl" id="s-weeklbl">workouts in the last 7 days</p>
+        <div class="gstep"><button type="button" id="g-dn" aria-label="Lower weekly goal" data-ico="minus"></button><button type="button" id="g-up" aria-label="Raise weekly goal" data-ico="plus"></button><span id="g-txt">Weekly goal 3</span></div></div>
+    </div>
     <div class="days" id="days"></div>
+    <div class="wstats"><div><b id="s-streak">0</b><span>day streak</span></div><div><b id="s-min">0</b><span>minutes this week</span></div><div><b id="s-all">0</b><span>workouts in total</span></div></div>
   </div>
   <ul class="log" id="log"></ul>
   <p class="sync" id="sync2"></p>
@@ -459,13 +488,13 @@ function renderLib(){
   const nf=[S.eq!=='any',S.mus,S.lvl,S.jt].filter(Boolean).length;$('fcount').textContent=nf;$('fcount').hidden=!nf;
   $('grid').innerHTML=list.length?list.map(e=>`<button type="button" class="card" data-s="${esc(e.slug)}"><img loading="lazy" decoding="async" src="thumbs/${esc(e.slug)}.jpg" alt=""><b>${esc(e.name)}</b><span>${esc(MUS[e.primaryMuscle]||e.primaryMuscle)} · ${esc(cap(e.level))}</span></button>`).join(''):`<p class="empty">No exercises match these filters</p>`;
 }
-function savePrefs(){store.prefs={region:S.region,eq:S.eq,mus:S.mus,lvl:S.lvl,jt:S.jt};saveLocal()}
+function savePrefs(){store.prefs={...store.prefs,region:S.region,eq:S.eq,mus:S.mus,lvl:S.lvl,jt:S.jt};saveLocal()}
 
 /* ---------- detail ---------- */
 function openDetail(slug){
   const e=BY[slug];if(!e)return;S.open=slug;
   $('d-bar').textContent=e.name;
-  const v=$('d-vid');v.src=`video/${slug}.mp4`;v.play?.().catch(()=>{});
+  const v=$('d-vid');v.poster=`thumbs/${slug}.jpg`;v.src=`video/${slug}.mp4`;v.play?.().catch(()=>{});
   const eqs=e.equipment.map(q=>EQ[q]||q);
   $('d-body').innerHTML=`<h2 class="t" id="d-title">${esc(e.name)}</h2>
    <div class="tags"><span class="tag">${esc(MUS[e.primaryMuscle]||e.primaryMuscle)}</span>${e.secondaryMuscles.map(m=>`<span class="tag">${esc(MUS[m]||m)}</span>`).join('')}<span class="tag">${esc(cap(e.level))}</span>${eqs.map(q=>`<span class="tag">${esc(q)}</span>`).join('')}${e.jointStress.map(j=>`<span class="tag warn">Loads the ${esc(JOINT[j]||j)}</span>`).join('')}</div>
@@ -546,7 +575,7 @@ async function startPlayer(wid,restore){
   renderPlayer();clearInterval(tick);tick=setInterval(onTick,250);
 }
 let lastSlug='',lastBeep=-1;
-function setVideo(slug){if(slug===lastSlug)return;lastSlug=slug;const v=$('p-vid');v.src=`video/${slug}.mp4`;v.play?.().catch(()=>{})}
+function setVideo(slug){if(slug===lastSlug)return;lastSlug=slug;const v=$('p-vid');v.poster=`thumbs/${slug}.jpg`;v.src=`video/${slug}.mp4`;v.play?.().catch(()=>{})}
 const fmt=s=>{s=Math.max(0,Math.ceil(s));return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
 function renderSegs(){
   const P=S.play;if(!P)return;const L=P.list;
@@ -558,7 +587,8 @@ function renderPlayer(){
   if(P.phase==='done'){
     const mins=Math.round((P.finished-P.started)/60000);
     setVideo(w.items[w.items.length-1].s);
-    $('p-body').innerHTML=`<p class="lbl">Workout done</p><h2>${esc(w.name)}</h2><div class="bigrow"><span class="big">${P.sets}</span><span class="unit">sets in ${mins<1?'under a minute':mins+' min'}</span></div><p class="pnote">This session is saved in History.</p><div class="pbtns"><button type="button" class="btn pri wide" data-p="close">${ico('check')}Close</button></div>`;
+    $('p-body').innerHTML=`<div class="donemark">${ico('check')}</div><p class="lbl">Workout done</p><h2>${esc(w.name)}</h2><div class="dstats"><div><b>${P.sets}</b><span>sets</span></div><div><b>${mins<1?'<1':mins}</b><span>minutes</span></div><div><b>${w.items.length}</b><span>exercises</span></div></div><p class="pnote">Saved in History.</p><div class="pbtns"><button type="button" class="btn pri wide" data-p="close">${ico('check')}Close</button></div>`;
+    say(`Workout done. ${P.sets} sets.`);
     return;
   }
   const st=L[P.idx];const i=w.items[st.n];const e=BY[i.s]||{name:i.s,cues:[]};
@@ -566,6 +596,7 @@ function renderPlayer(){
     setVideo(i.s);
     const timed=i.mode==='time',running=timed&&P.end;
     const left=running?(P.end-Date.now())/1000:i.val;
+    if(!running)say(`${e.name}, set ${st.s} of ${i.sets}`);
     $('p-body').innerHTML=`<p class="lbl mono">Exercise ${st.n+1}/${w.items.length} · Set ${st.s}/${i.sets}</p><h2>${esc(e.name)}</h2>
      <div class="bigrow"><span class="big" id="p-big">${timed?fmt(left):i.val}</span>${timed?'':'<span class="unit">reps</span>'}</div>
      ${timed?`<div class="tbar"><i id="p-bar" style="transform:scaleX(${running?Math.max(0,left/P.dur):1})"></i></div>`:''}
@@ -576,6 +607,7 @@ function renderPlayer(){
     const nx=L[P.idx+1];const ni=w.items[nx.n];const ne=BY[ni.s]||{name:ni.s};
     setVideo(ni.s);
     const left=(P.end-Date.now())/1000;
+    say(`Rest ${Math.round(left)} seconds. Next: ${ne.name}`);
     $('p-body').innerHTML=`<p class="lbl">Rest</p>
      <div class="bigrow"><span class="big rest" id="p-big">${fmt(left)}</span></div>
      <div class="tbar rest"><i id="p-bar" style="transform:scaleX(${Math.max(0,left/P.dur)})"></i></div>
@@ -609,7 +641,12 @@ function closePlayer(){clearInterval(tick);S.play=null;lastSlug='';const v=$('p-
 /* ---------- history ---------- */
 function renderLog(){
   const wk=Date.now()-7*864e5;const n7=store.log.filter(e=>e.at>=wk).length;
-  $('s-week').textContent=n7;$('s-weeklbl').textContent=`workout${n7===1?'':'s'} in the last 7 days`;$('s-all').textContent=`${store.log.length} in total`;
+  const goal=Math.min(7,Math.max(1,+store.prefs.goal||3));
+  $('s-week').innerHTML=`${n7}<small>/${goal}</small>`;$('s-weeklbl').textContent=n7>=goal?'Weekly goal reached':`workout${n7===1?'':'s'} in the last 7 days`;$('s-all').textContent=store.log.length;
+  $('g-txt').textContent=`Weekly goal ${goal}`;$('g-dn').disabled=goal<=1;$('g-up').disabled=goal>=7;
+  $('ring-fg').style.strokeDashoffset=String(213.6*(1-Math.min(1,n7/goal)));$('ring').classList.toggle('met',n7>=goal);
+  $('s-min').textContent=store.log.filter(e=>e.at>=wk).reduce((t,e)=>t+(+e.mins||0),0);
+  {let st=0;const d0=new Date();d0.setHours(0,0,0,0);let day=+d0;const has=t=>store.log.some(e=>e.at>=t&&e.at<t+864e5);if(!has(day))day-=864e5;while(has(day)){st++;day-=864e5}$('s-streak').textContent=st}
   const today=new Date();today.setHours(0,0,0,0);const days=[];
   for(let d=6;d>=0;d--){const a=new Date(today);a.setDate(a.getDate()-d);const b=+a+864e5;const c=store.log.filter(e=>e.at>=+a&&e.at<b).length;days.push({a,c,t:d===0})}
   $('days').innerHTML=days.map(x=>`<div class="day${x.c?' on':''}${x.t?' today':''}" title="${x.c} workout${x.c===1?'':'s'}"><i></i>${esc(x.t?'Today':x.a.toLocaleDateString(undefined,{weekday:'short'}))}</div>`).join('');
@@ -618,6 +655,8 @@ function renderLog(){
 
 /* ---------- shell ---------- */
 function setLabel(id,ic,txt){$(id).innerHTML=ico(ic)+esc(txt)}
+let sayT;function say(m){clearTimeout(sayT);sayT=setTimeout(()=>{$('live').textContent=m},50)}
+for(const [id,d] of [['g-dn',-1],['g-up',1]])$(id).onclick=()=>{store.prefs.goal=Math.min(7,Math.max(1,(+store.prefs.goal||3)+d));saveLocal();renderLog()};
 document.querySelectorAll('[data-ico]').forEach(el=>el.insertAdjacentHTML('afterbegin',ico(el.dataset.ico)));
 $('ftog').onclick=()=>{const p=$('fpanel');p.hidden=!p.hidden;$('ftog').setAttribute('aria-expanded',String(!p.hidden))};
 function show(id){$(id).hidden=false;document.body.style.overflow='hidden'}
