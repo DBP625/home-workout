@@ -145,12 +145,13 @@ select{appearance:none;-webkit-appearance:none;height:40px;width:100%;border-rad
 .log .when{text-align:right;color:var(--ink2);font-size:13px;line-height:20px}
 .log .when span{display:block;color:var(--mut);font-size:12px}
 .log .nolog{color:var(--ink2);font-size:15px}
+#v-log .wrap{max-width:800px;margin:0}
 .sync{color:var(--mut);font-size:13px;padding:8px 0 24px}
 
 /* overlays */
 .ov{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;animation:ovin .3s var(--ease)}
 @keyframes ovin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.ovbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:4px;height:56px;padding:0 8px;background:var(--bg);border-bottom:1px solid var(--line)}
+.ovbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:4px;min-height:56px;padding:8px;background:var(--bg);border-bottom:1px solid var(--line)}
 .ovbar h2{flex:1;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
 .back{display:inline-flex;align-items:center;gap:4px;height:40px;padding:0 12px 0 8px;border-radius:8px;border:0;background:none;font-weight:500;font-size:15px;color:var(--ink);flex:none}
 .back:hover{background:var(--raised)}
@@ -269,7 +270,7 @@ select{appearance:none;-webkit-appearance:none;height:40px;width:100%;border-rad
 </section>
 
 <section class="view" id="v-wk" hidden><div class="wrap">
-  <header class="phead"><h1>Workouts</h1><button class="btn pri sm" id="newwk" type="button" data-ico="plus">New workout</button></header>
+  <header class="phead"><h1>Workouts</h1><button class="btn sm" id="newwk" type="button" data-ico="plus">New workout</button></header>
   <div class="sec"><h2>Your workouts</h2><p class="sub">Build a routine from any exercise, then follow it with the timer</p>
     <div class="wlist" id="mine"></div>
   </div>
